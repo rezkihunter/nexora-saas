@@ -1,0 +1,32 @@
+{
+  "name": "nexora-saas",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Nexora — platform SaaS (Vue 3 + Vite + Pinia + Tailwind) dengan landing, auth, multi-workspace, produk, pelanggan, pesanan, tim, billing & settings.",
+  "type": "module",
+  "scripts": {
+    "dev": "node node_modules/vite/bin/vite.js",
+    "build": "node node_modules/vite/bin/vite.js build",
+    "preview": "node node_modules/vite/bin/vite.js preview",
+    "typecheck": "node node_modules/vue-tsc/bin/vue-tsc.js --noEmit",
+    "lint": "node node_modules/eslint/bin/eslint.js . --ext .vue,.js,.ts,.tsx"
+  },
+  "dependencies": {
+    "pinia": "^2.1.0",
+    "vue": "^3.4.0",
+    "vue-router": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "@vue/eslint-config-typescript": "^12.0.0",
+    "autoprefixer": "^10.4.0",
+    "eslint": "^8.0.0",
+    "eslint-plugin-vue": "^9.0.0",
+    "postcss": "^8.4.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.0.0",
+    "vite": "^5.0.0",
+    "vue-tsc": "^3.4.3"
+  }
+}
