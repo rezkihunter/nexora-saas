@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Nexora — platform SaaS (Vue 3 + Vite + Pinia + Tailwind) dengan landing, auth, multi-workspace, produk, pelanggan, pesanan, tim, billing & settings.",
   "author": "rezkihunter",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "keywords": [
     "saas",
     "vue",

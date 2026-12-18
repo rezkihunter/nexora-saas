@@ -63,3 +63,7 @@ src/
 ## Batasan mode aplikasi ini
 
 Mode ini berjalan sepenuhnya di sisi klien: data akun dan workspace disimpan di `localStorage` perangkat yang sama, dan pembayaran kartu disimulasikan di browser (tidak diteruskan ke payment gateway). Untuk produksi multi-perangkat sungguhan, lapisan yang sama (store actions) perlu dihubungkan ke API backend (auth server, database per tenant, dan webhook pembayaran) — arsitektur store dan types sudah dipisahkan untuk itu.
+
+## Lisensi
+
+Proyek ini dilisensikan di bawah [Apache License 2.0](LICENSE).
