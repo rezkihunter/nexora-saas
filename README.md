@@ -149,27 +149,115 @@ Akun lokal siap pakai (dibuat otomatis saat aplikasi pertama kali dimuat):
 
 ## Memulai Cepat
 
-**Prasyarat:** Node.js 20+ dan npm.
+Panduan ini membawa Anda dari nol sampai aplikasi bisa dibuka dan dipakai. Tidak perlu menyiapkan database, server backend, atau file `.env` — aplikasi ini langsung jalan di browser dan data demonya tersimpan di `localStorage`. Waktu yang dibutuhkan sekitar 5–10 menit setelah alat di bawah terpasang, tergantung kecepatan internet.
+
+> Sudah punya Git dan Node.js versi 20 atau lebih baru? Langsung ke **Langkah 3**.
+
+### Langkah 1 — Pasang Git dan Node.js
+
+Anda hanya butuh dua alat ini:
+
+| Alat | Gunanya | Versi |
+|---|---|---|
+| **Node.js** | Menjalankan aplikasi dan memasang dependensinya lewat npm (npm ikut terpasang otomatis) | **20 LTS atau lebih baru** |
+| **Git** | Mengunduh project dari GitHub | Versi terbaru apa saja — **opsional**, bisa dilewati jika memakai cara Download ZIP di Langkah 3 |
+
+**Windows**
+
+1. Buka <https://nodejs.org>, unduh **Windows Installer (.msi)** untuk rilis LTS, lalu jalankan dan ikuti langkah instalasinya sampai selesai.
+2. Git bersifat opsional. Jika ingin memakai `git clone`, unduh dan pasang dari <https://git-scm.com/download/win>.
+3. Tutup terminal yang sedang terbuka, lalu buka terminal baru (PowerShell atau CMD).
+
+**macOS**
+
+1. Buka <https://nodejs.org>, unduh **macOS Installer (.pkg)** untuk rilis LTS, lalu jalankan dan ikuti langkah instalasinya sampai selesai. Atau, jika sudah memakai Homebrew: `brew install node git`.
+2. Buka terminal baru lewat aplikasi **Terminal**.
+
+**Linux** (contoh untuk Ubuntu/Debian)
+
+1. Pasang Node.js LTS melalui repository NodeSource, lalu Git:
+
+   ```bash
+   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+   sudo apt-get install -y nodejs git
+   ```
+
+   Untuk distro lain, ikuti petunjuk di <https://nodejs.org/en/download/package-manager>.
+2. Buka terminal baru.
+
+### Langkah 2 — Pastikan keduanya terpasang dengan benar
+
+Di terminal baru, jalankan ketiga perintah ini:
 
 ```bash
-# 1. Clone repo
+git --version    # contoh hasil: git version 2.x.x
+node --version   # contoh hasil: v22.x.x atau lebih baru
+npm --version    # contoh hasil: 10.x.x atau lebih baru
+```
+
+Jika salah satu perintah menjawab `command not found` / `is not recognized`, tutup terminal, buka terminal baru, lalu ulangi pengecekan. Jika masih gagal, pasang ulang Node.js dari Langkah 1 dan pastikan opsi menambahkannya ke `PATH` tidak dilewati saat instalasi.
+
+### Langkah 3 — Unduh project
+
+**Cara A — dengan Git (disarankan):**
+
+```bash
 git clone https://github.com/rezkihunter/nexora-saas.git
 cd nexora-saas
+```
 
-# 2. Install dependensi
+**Cara B — tanpa Git (Download ZIP):**
+
+1. Buka <https://github.com/rezkihunter/nexora-saas>, klik tombol **Code** → **Download ZIP**.
+2. Ekstrak file ZIP yang terunduh, lalu buka terminal di dalam folder hasil ekstrak (`nexora-saas`).
+
+### Langkah 4 — Pasang dependensi (sekali saja)
+
+Di dalam folder project, jalankan:
+
+```bash
 npm install
+```
 
-# 3. Jalankan server pengembangan
+Tunggu sampai proses selesai dan folder `node_modules` muncul. Langkah ini hanya perlu dilakukan sekali; ulangi hanya jika baru pertama kali mengunduh project atau `package.json` berubah.
+
+### Langkah 5 — Jalankan aplikasi
+
+```bash
 npm run dev
 ```
 
-Buka **http://localhost:5173**, lalu login dengan akun demo di atas.
+Terminal akan menampilkan alamat seperti ini:
 
-Di Termux/Android dev server terikat ke `0.0.0.0:5173` (strict port) dengan file polling, sehingga bisa dibuka dari browser HP. Ingin port lain?
+```text
+VITE x.x.x  ready in xxx ms
+➜  Local:   http://localhost:5173/
+➜  Network: http://192.168.x.x:5173/   (jika ada)
+```
+
+Buka alamat **Local** di browser, lalu masuk dengan [akun demo](#demo-akun): username `ega`, password `113322`.
+
+> Alamat **Network** hanya bisa dibuka dari perangkat lain yang terhubung ke jaringan Wi-Fi/LAN yang sama. Untuk pemakaian biasa di komputer sendiri, cukup pakai alamat **Local**.
+
+### Langkah 6 — Coba pertama kali
+
+1. **Login** dengan akun demo di atas — atau daftar akun baru lewat halaman registrasi.
+2. Lihat **Dashboard**: ringkasan pendapatan, pesanan terbaru, dan peringatan stok menipis, lengkap dengan data contoh yang sudah terisi.
+3. Coba tambah **Produk** dan **Pelanggan**, lalu buat **Pesanan** — stok produk akan berkurang otomatis.
+4. Alur lengkapnya ada di bagian [Alur Pemakaian](#alur-pemakaian).
+
+Untuk berhenti, tekan `Ctrl+C` di terminal. Untuk menjalankannya lagi kapan saja, masuk ke folder project lalu jalankan `npm run dev`.
+
+### (Opsional) Jalankan versi produksi
+
+Ingin mencoba hasil build final di komputer sendiri (bukan mode pengembangan)?
 
 ```bash
-npm run dev -- --port 8000   # http://localhost:8000
+npm run build    # hasil build masuk ke folder dist/
+npm run preview  # sajikan hasil build
 ```
+
+Lalu buka **http://localhost:4173**. Perbedaan singkatnya: `npm run dev` untuk pengembangan sehari-hari (perubahan kode langsung terlihat), sedangkan `build` + `preview` untuk memeriksa versi final yang akan dipakai.
 
 ### Scripts
 
@@ -177,11 +265,19 @@ npm run dev -- --port 8000   # http://localhost:8000
 |---|---|
 | `npm run dev` | Server pengembangan Vite (port 5173) |
 | `npm run build` | Build produksi ke `dist/` |
-| `npm run preview` | Pratinjau hasil build produksi |
+| `npm run preview` | Pratinjau hasil build produksi (port 4173) |
 | `npm run typecheck` | Cek tipe TypeScript + Vue SFC (`vue-tsc`) |
 | `npm run lint` | Lint ESLint (Vue 3 + TypeScript) |
 
-> Script dijalankan via `node node_modules/...` agar kompatibel di Termux yang tidak selalu bisa mengeksekusi binary `node_modules/.bin` secara langsung.
+### Jika ada kendala
+
+| Masalah | Penyebab umum & cara mengatasinya |
+|---|---|
+| `node`, `npm`, atau `git` tidak dikenali (`command not found` / `is not recognized`) | Alat belum terpasang atau terminal belum diperbarui. Pasang ulang dari Langkah 1, lalu tutup dan buka terminal baru sebelum mencoba lagi. |
+| Port 5173 sudah dipakai | Server lain sedang berjalan di port itu. Berhentikan server tersebut, atau jalankan Nexora di port lain: `npm run dev -- --port 8000`, lalu buka http://localhost:8000 |
+| `npm install` gagal | Pastikan terhubung ke internet dan Node.js sudah versi 20 atau lebih baru (`node --version`). Jika masih gagal, hapus folder `node_modules` di folder project, lalu jalankan `npm install` lagi. |
+| Browser kosong / tidak bisa terhubung | Pastikan perintah `npm run dev` masih berjalan dan terminalnya belum ditutup, lalu buka alamat persis seperti yang tercetak di terminal (termasuk nomor port). Berhenti dengan `Ctrl+C`, kemudian jalankan lagi bila perlu. |
+| Lupa kredensial demo | Username `ega` dan passwordnya ada di bagian [Demo Akun](#demo-akun) di atas. |
 
 ---
 
