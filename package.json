@@ -3,6 +3,25 @@
   "private": true,
   "version": "1.0.0",
   "description": "Nexora — platform SaaS (Vue 3 + Vite + Pinia + Tailwind) dengan landing, auth, multi-workspace, produk, pelanggan, pesanan, tim, billing & settings.",
+  "author": "rezkihunter",
+  "license": "MIT",
+  "keywords": [
+    "saas",
+    "vue",
+    "vue3",
+    "vite",
+    "typescript",
+    "pinia",
+    "vue-router",
+    "tailwindcss"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rezkihunter/nexora-saas.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rezkihunter/nexora-saas/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "node node_modules/vite/bin/vite.js",
